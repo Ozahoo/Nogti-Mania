@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nogti Mania, студия красоты</title>
+<meta name="description" content="Nogti Mania: маникюр, педикюр, наращивание, брови и ресницы, стрижки и шугаринг. Алматы, проспект Сейфуллина, 412. Ежедневно 10:00 до 22:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* VOICE: просто и по делу, как вывеска самой студии.
+   IDEA: прайс-лист студии на плотной тёплой бумаге, цены столбцом.
+   PICTURE: фото входа в студию с вывеской на весь первый экран.
+   COLOUR and TYPE: светло-серый фон, почти чёрный текст и кнопки, сиреневый как на их вывеске только в названии; Manrope везде, Pacifico только в названии.
+   LAYOUT: светлая шапка и первый экран, прайс-аккордеон, лента работ на песочном фоне, контакты, тёмный подвал. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f1,#141414);--paper:light-dark(#fbfbfa,#1c1c1c);--sand:light-dark(#eae8e4,#1f1f1f);--ink:light-dark(#171717,#ededeb);
+--soft:light-dark(#66635f,#a6a39e);--line:light-dark(#dcd9d4,#333);
+--acc:light-dark(#171717,#ededeb);--acc2:light-dark(#3a3a3a,#ffffff);--onacc:light-dark(#fff,#141414);--lilac:#c3b2f0;--r:2px;--head:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.8vw,46px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lead{color:var(--soft);max-width:36em;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r);border:1px solid transparent;font:700 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:background .18s,color .18s,border-color .18s}
+.b-main{background:var(--acc);color:var(--onacc)}.b-main:hover{background:var(--acc2)}
+.b-line,.b-ink{border-color:var(--line);color:var(--ink);background:transparent}.b-line:hover,.b-ink:hover{border-color:var(--ink);background:var(--paper)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+svg.i{width:18px;height:18px;flex:none;fill:currentColor}svg.i.s{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.go .btn{justify-content:flex-start}.go .b-main{justify-content:center}.go .btn>span{margin-left:auto}.go .b-ink svg.i{color:var(--soft);transition:color .15s}.go .b-ink:hover svg.i{color:var(--ink)}
+.cinfo dd a{display:inline-flex;align-items:center;gap:8px}.cinfo dd a.tel{display:flex;width:max-content}svg.ci{width:16px;height:16px;color:var(--soft);transition:color .15s}.cinfo dd a:hover svg.ci{color:var(--ink)}
+/* шапка */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 96%,transparent);color:var(--ink);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;display:block}
+.brand span{font:700 19px Manrope,sans-serif;letter-spacing:-.02em}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-size:15px;color:var(--soft);padding:6px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.links a:hover{color:var(--ink);border-color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 16px}
+.lang{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--r)}.lang button{min-height:34px;padding:0 9px;border:0;border-radius:var(--r);background:none;color:var(--soft);font:600 13px Manrope,sans-serif;cursor:pointer;transition:color .15s,background .15s}.lang button:hover{color:var(--ink)}.lang button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+@media(max-width:880px){.links{display:none}.lang{margin-left:auto}}
+@media(max-width:420px){.brand span{display:none}}
+/* первый экран */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-content:center;text-align:center;color:#fff;padding:clamp(56px,8vw,96px) max(5vw,16px);overflow:hidden;background:#2a2a2a}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 66%}
+@media(max-width:700px){.hero-bg{transform:scale(1.45);transform-origin:50% 90%}}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(14,14,14,.62)}
+.hero-t{max-width:760px;margin:0 auto;position:relative;z-index:2}
+.logo-t{margin:0;line-height:1}
+.logo-t .w1{display:block;font:700 clamp(64px,13vw,168px)/.9 Manrope,sans-serif;letter-spacing:-.035em;color:#fff}
+.logo-t .w2{display:block;font:400 clamp(48px,8.5vw,108px)/1 Pacifico,cursive;color:var(--lilac);margin-top:clamp(-34px,-2.6vw,-14px);transform:rotate(-4deg)}
+.addr-t{font-size:clamp(16px,1.7vw,19px);color:rgba(255,255,255,.88);margin:clamp(18px,2.4vw,28px) 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero .b-main{background:#fff;color:#171717}.hero .b-main:hover{background:#e6e4e0}
+.hero .b-line{border-color:rgba(255,255,255,.6);color:#fff}.hero .b-line:hover{background:#fff;color:#171717;border-color:#fff}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:22px 0 0;font-size:15px;color:rgba(255,255,255,.8)}
+.meta span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;margin-right:20px;vertical-align:4px}
+.meta a{color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#9a9a9a;vertical-align:1px}
+.dot.on{background:#6cc283}
+#status{color:#fff}
+/* круглые входы в услуги */
+.orbs{list-style:none;margin:0;padding:0;position:static;z-index:3}
+.orb{position:absolute;z-index:3;width:clamp(104px,10vw,132px)}
+.orb:nth-child(1){left:max(4vw,16px);top:9%}.orb:nth-child(2){left:calc(max(4vw,16px) + 70px);top:40%}
+.orb:nth-child(3){right:max(4vw,16px);top:12%}.orb:nth-child(4){right:calc(max(4vw,16px) + 60px);top:39%}
+.orb a{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;text-decoration:none;color:#fff;animation:float var(--d,7s) ease-in-out infinite alternate}
+.orb:nth-child(2) a{--d:8.5s;animation-delay:-2s}.orb:nth-child(3) a{--d:6.5s;animation-delay:-4s}.orb:nth-child(4) a{--d:9s;animation-delay:-1s}
+@keyframes float{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+.orb .ring{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(14,14,14,.35);transition:border-color .25s}
+.orb img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:50%;object-fit:cover;display:block;transition:transform .35s ease}
+.orb a:hover .ring,.orb a:focus-visible .ring{border-color:#fff}
+.orb a:hover img,.orb a:focus-visible img{transform:scale(1.07)}
+.orb b{font-weight:500;font-size:14px;border-bottom:1px solid transparent;transition:border-color .2s}
+.orb a:hover b{border-color:#fff}
+.orb small{display:block;color:rgba(255,255,255,.75);font-size:13px;margin-top:-8px}
+@media(max-width:1020px){
+  .orbs{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,3vw,24px);margin:30px auto 0;max-width:560px;position:relative;z-index:3}
+  .orb{position:static;width:clamp(70px,19vw,104px)}
+  .orb a{animation:none}.orb small{display:none}
+  .orb b{font-size:13px;line-height:1.25}
+}
+@media(max-width:600px){.meta{flex-direction:column;align-items:center}.meta span+span::before{display:none}}
+@media(prefers-reduced-motion:reduce){.orb a{animation:none}.orb img{transition:none}}
+/* прайс */
+.price-head{margin-bottom:22px}
+.pbar{padding:0 0 14px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.psearch{position:relative;display:block;max-width:560px;margin-bottom:12px}
+.psearch input{width:100%;min-height:48px;padding:0 92px 0 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);font:500 16px Manrope,sans-serif;transition:border-color .15s}
+.psearch input::placeholder{color:var(--soft)}
+.psearch input:hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--line))}
+.psearch input:focus{outline:0;border-color:var(--ink)}
+.psearch input::-webkit-search-cancel-button{display:none}
+#pqx{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 10px;border:0;background:none;color:var(--soft);font:600 14px Manrope,sans-serif;cursor:pointer;border-radius:var(--r)}
+#pqx:hover{color:var(--ink);background:var(--sand)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.chips::-webkit-scrollbar{display:none}}
+.pview{min-height:320px}
+.pcat{padding-top:22px;max-width:900px}
+.pcat+.pcat{padding-top:34px}
+.phd{display:flex;justify-content:space-between;align-items:end;gap:10px 24px;flex-wrap:wrap;margin-bottom:10px}
+.phd h3{font-size:24px;font-weight:600}
+.pnote{margin:4px 0 0;color:var(--soft);font-size:15px;max-width:44em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);padding:3px;gap:2px}
+.seg button{min-height:34px;padding:0 12px;border:0;border-radius:var(--r);background:none;color:var(--soft);font:600 14px Manrope,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+.seg-l{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);animation:drop .3s ease both;animation-delay:calc(var(--i) * 30ms)}
+.row:last-child{border-bottom:1px solid var(--line)}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.row b{font-weight:500}.row small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.row mark{background:color-mix(in srgb,var(--lilac) 45%,transparent);color:inherit;border-radius:1px}
+.pr{white-space:nowrap;font-weight:700;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.pr.upd{animation:pulse .35s ease}
+@keyframes pulse{from{opacity:.25}}
+.bk{background:none;border:0;cursor:pointer;font-family:Manrope,sans-serif;font-size:14px;font-weight:700;color:var(--acc);text-decoration:none;padding:8px 10px;border-radius:var(--r);white-space:nowrap}
+.bk:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.bk{grid-column:1/-1;justify-self:start;padding-left:0}.phd h3{font-size:21px}.phd>div{width:100%}.seg{display:flex;width:100%}.seg button{flex:1;padding:0 6px}}
+.pempty{padding:30px 0;color:var(--soft)}
+.pempty button{background:none;border:0;padding:0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.also{margin-top:26px}.also summary{display:inline-flex;align-items:center;list-style:none;min-height:42px;padding:0 16px;border-radius:var(--r);border:1px solid var(--line);font:500 15px Manrope,sans-serif;cursor:pointer;transition:border-color .15s}.also summary:hover{border-color:var(--ink)}.also summary::-webkit-details-marker{display:none}.also summary::after{content:"+";margin-left:10px;font-size:18px}.also[open] summary::after{content:"\2212"}
+.also p{margin:14px 0 0;color:var(--soft);max-width:60em}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+/* работы */
+.works{background:var(--bg)}
+.stage{position:relative;margin-top:32px}
+.strip{--pl:calc(max((100% - 1240px)/2, 0px) + max(5vw,16px));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px calc(50% - var(--sw)/2);scrollbar-width:none;--sw:clamp(240px,32vw,380px);outline:0}
+.strip::-webkit-scrollbar{display:none}
+.ph{flex:none;width:var(--sw);aspect-ratio:3/4;scroll-snap-align:center;border:0;padding:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;position:relative;background:var(--line);transform:scale(var(--k,1));opacity:var(--o,1);transition:transform .25s ease-out,opacity .25s ease-out;will-change:transform}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s,transform .6s ease}
+.ph.ok img{opacity:1}.ph.cur:hover img{transform:scale(1.05)}
+.ph.cur{box-shadow:0 14px 30px rgba(60,40,30,.16)}
+.ph:not(.ok)::after{content:"";position:absolute;inset:0;background:var(--line);animation:sk 1.2s ease-in-out infinite alternate}
+@keyframes sk{to{opacity:.45}}
+.ph .zoom{position:absolute;right:12px;bottom:12px;background:rgba(248,244,239,.92);color:#2e2628;font-size:13px;padding:6px 10px;border-radius:var(--r);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.ph.cur:hover .zoom,.ph.cur:focus-visible .zoom{opacity:1;transform:none}
+.sctl{display:flex;gap:14px;margin-top:22px;align-items:center;flex-wrap:wrap}
+.sbtn{width:46px;height:46px;border-radius:var(--r);border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:22px;line-height:1;transition:border-color .15s,color .15s,background .15s}
+.sbtn:hover{border-color:var(--ink);background:var(--paper)}
+.count{font:700 18px Manrope,sans-serif;color:var(--ink);min-width:4.5em;font-variant-numeric:tabular-nums}
+.count small{font:400 14px Manrope,sans-serif;color:var(--soft)}
+.prog{flex:1;min-width:120px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.prog i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .3s ease}
+.prog b{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 25%,transparent);transform-origin:left;transform:scaleX(0)}
+.prog b.run{animation:fill var(--t) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.more{font-size:14px;color:var(--soft);margin-top:14px}
+@media(min-width:901px){.strip{padding-left:var(--pl);scroll-padding-left:var(--pl);padding-right:calc(100% - var(--pl) - var(--sw))}.ph{scroll-snap-align:start;transform-origin:left center}}
+@media(max-width:600px){.strip{--sw:72vw;gap:12px}.prog{order:5;flex-basis:100%}}
+/* контакты */
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:28px}
+.addr{font:700 clamp(24px,3vw,34px)/1.15 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.cinfo dl{display:grid;grid-template-columns:9em 1fr;gap:12px 16px;margin:24px 0 0}
+.cinfo dt{color:var(--soft)}.cinfo dd{margin:0}
+.cinfo dd a{text-decoration:none;border-bottom:1px solid var(--line)}.cinfo dd a:hover{border-color:var(--ink)}
+.tel{display:block;white-space:nowrap}
+.go{display:flex;flex-direction:column;gap:10px}
+.go .btn{justify-content:space-between}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.cinfo dl{grid-template-columns:1fr;gap:2px}.cinfo dd{margin-bottom:12px}}
+/* подвал */
+footer{background:var(--bg);color:var(--soft);border-top:1px solid var(--line);font-size:14px;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;gap:18px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .demo{color:var(--ink);font-weight:700}
+footer button{background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:40px}
+footer button:hover{color:var(--soft)}
+/* окно записи */
+.qhint{font-size:14px;color:rgba(255,255,255,.78);margin:14px auto 0;max-width:30em}
+#quiz{width:min(520px,94vw)}
+.qz{padding:24px clamp(18px,4vw,30px) 26px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.qz h3{font-size:22px}
+.qs{font-size:14px;color:var(--soft);margin:0 0 16px}
+.qf{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;transition:border-color .15s}
+.qf:hover,.qf:focus-within{border-color:var(--ink)}
+.qic{grid-row:span 2;width:40px;height:40px;border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center;font:700 15px Manrope,sans-serif;color:var(--soft)}
+.qf b{font-weight:600;font-size:15px}
+.qsel{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--soft);font-size:15px}
+.qsel input{appearance:none;border:0;background:transparent;color:var(--soft);font:500 15px Manrope,sans-serif;padding:2px 0;min-height:28px;max-width:100%}
+.dd{position:relative;display:inline-block;max-width:100%}.dd[hidden]{display:none}
+.ddb{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:30px;padding:2px 0;border:0;background:none;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;text-align:left;transition:color .15s}
+.ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddb::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.ddb:hover,.dd.open .ddb{color:var(--ink)}.dd.open .ddb::after{transform:translateY(1px) rotate(-135deg)}
+.ddb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ddl{position:absolute;left:-10px;top:calc(100% + 6px);z-index:10;min-width:max(230px,calc(100% + 20px));max-width:min(400px,80vw);max-height:260px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s}
+.dd.open .ddl{opacity:1;transform:none;pointer-events:auto}
+.ddl li{padding:9px 10px;border-radius:var(--r);cursor:pointer;color:var(--ink);font-size:15px;line-height:1.35}
+.ddl li:hover,.ddl li.act{background:var(--sand)}
+.ddl li[aria-selected=true]{font-weight:700}
+.qsel input{background-image:none;padding-right:0;cursor:text;min-width:0;width:100%;border-bottom:1px dashed var(--line)}
+.qsel input:focus{outline:0;border-bottom-color:var(--ink);color:var(--ink)}
+.qmsg{white-space:pre-wrap;font-size:14px;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:14px 0}
+.qnote{font-size:13px;color:var(--soft);margin:10px 0 0}
+@media(max-width:480px){.dd,.ddb{width:100%}.ddb{justify-content:space-between}.qs{display:none}.qf{grid-template-columns:32px minmax(0,1fr)}.qic{width:32px;height:32px}}
+.qx{background:none;border:0;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;min-height:40px;padding:0 4px}.qx:hover{color:var(--ink)}
+/* диалоги */
+dialog{border:0;border-radius:var(--r);padding:0;max-width:min(720px,94vw);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,7,7,.78)}
+.dl{padding:28px clamp(18px,4vw,36px);max-height:80vh;overflow:auto}
+.dl h3{font-size:30px;margin-bottom:12px}.dl h4{margin:18px 0 4px;font-size:16px}.dl p{margin:0 0 8px;color:var(--soft)}
+.dclose{position:sticky;top:0;float:right;margin:-8px -8px 0 0}
+#lb{background:var(--paper);max-width:96vw}
+#lb img{display:block;max-width:96vw;max-height:84vh;object-fit:contain;animation:pop .3s ease}
+#lb[open]{animation:fade .25s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}@keyframes fade{from{opacity:0}}
+#lb::backdrop{background:rgba(40,32,30,.82)}
+.lbbar{display:flex;justify-content:space-between;align-items:center;padding:8px;color:var(--soft);font-size:14px;gap:8px}
+@media(prefers-reduced-motion:reduce){.row,.pr.upd{animation:none}html{scroll-behavior:auto}.ph,.ph img,.btn,.chev{transition:none}.ph:not(.ok)::after,#lb img,#lb[open]{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Основное меню">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="Логотип Nogti Mania"><span>Nogti Mania</span></a>
+    <div class="links"><a href="#prices">Услуги и цены</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></div>
+    <div class="lang" role="group" aria-label="Язык сайта"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="kz" aria-pressed="false">ҚАЗ</button></div>
+    <button type="button" class="btn b-main js-quiz">Записаться</button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="hero-bg" src="img/salon.jpg" alt="" fetchpriority="high">
+  <div class="hero-t">
+    <h1 class="logo-t" aria-label="Nogti Mania"><span class="w1">NOGTI</span><span class="w2">Mania</span></h1>
+    <p class="addr-t">Студия красоты на проспекте Сейфуллина, 412, Алматы</p>
+    <div class="cta">
+      <button type="button" class="btn b-main js-quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Записаться в WhatsApp</button>
+      <a class="btn b-line" href="tel:+77470101530">Позвонить</a>
+    </div>
+    <p class="qhint">Перед отправкой выберите услугу и удобное время, это займёт полминуты. Сообщение администратору составится само.</p>
+    <p class="meta"><span id="status"><span class="dot"></span>Ежедневно с 10:00 до 22:00</span><span>Без выходных, 10:00 до 22:00</span><span><a href="https://2gis.kz/almaty/firm/70000001040596963/tab/reviews" target="_blank" rel="noopener">4,8 в 2ГИС, 1052 оценки</a></span></p>
+  </div>
+  <ul class="orbs" aria-label="Перейти к услугам">
+    <li class="orb"><a href="#prices" data-cat="mani"><span class="ring"><img src="img/g6.jpg" alt=""></span><b>Маникюр</b><small>от 10 000 ₸</small></a></li>
+    <li class="orb"><a href="#prices" data-cat="ext"><span class="ring"><img src="img/g9.jpg" alt=""></span><b>Наращивание</b><small>от 8 500 ₸</small></a></li>
+    <li class="orb"><a href="#prices" data-cat="hair"><span class="ring"><img src="img/g18.jpg" alt=""></span><b>Стрижки и окрашивание</b><small>от 5 000 ₸</small></a></li>
+    <li class="orb"><a href="#works"><span class="ring"><img src="img/g1.jpg" alt=""></span><b>Все работы</b><small>13 фото</small></a></li>
+  </ul>
+</section>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <div class="price-head"><h2>Услуги и цены</h2><p class="lead">Весь прайс студии на одной странице. Найдите услугу поиском или откройте нужный раздел. Где цена зависит от мастера, переключите категорию.</p></div>
+    <div class="pbar">
+      <label class="psearch"><input id="pq" type="search" autocomplete="off" placeholder="Поиск: японский, бикини, ламинирование" aria-label="Поиск по прайсу"><button id="pqx" type="button" hidden>Очистить</button></label>
+      <div class="chips" id="chips" role="tablist" aria-label="Разделы прайса"></div>
+    </div>
+    <div class="pview" id="pview" aria-live="polite"></div>
+    <details class="also"><summary>Другие услуги без цены в прайсе</summary><p id="also"></p></details>
+    <p class="note">Цены в тенге, по прайсу студии. Точную стоимость назовёт мастер: она зависит от длины, дизайна и снятия. Кнопка «Записаться» открывает окно, из которого уходит готовое сообщение в WhatsApp.</p>
+  </div>
+</section>
+
+<section class="band works" id="works" style="padding-inline:0">
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <h2>Работы мастеров</h2>
+    <p class="lead">Фотографии из карточки студии в 2ГИС. Нажмите на фото, чтобы открыть крупно.</p>
+  </div>
+  <div class="stage"><div class="strip" id="strip" tabindex="0" aria-label="Фотографии работ, листайте стрелками"></div></div>
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <div class="sctl">
+      <button class="sbtn" id="prev" aria-label="Предыдущее фото">&#8249;</button>
+      <button class="sbtn" id="next" aria-label="Следующее фото">&#8250;</button>
+      <span class="count" id="count" aria-live="polite"></span>
+      <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+    </div>
+    <p class="more">Больше фото в <a href="https://2gis.kz/almaty/gallery/firm/70000001040596963" target="_blank" rel="noopener">галерее 2ГИС</a></p>
+  </div>
+</section>
+
+<section class="band" id="contacts">
+  <div class="wrap">
+    <h2>Как нас найти</h2>
+    <div class="cgrid">
+      <div class="cinfo">
+        <p class="addr">Проспект Сейфуллина, 412</p>
+        <p class="lead" style="margin:0">1 этаж. Алмалинский район, Алматы, 050004</p>
+        <dl>
+          <dt>Режим работы</dt><dd>Ежедневно, 10:00 до 22:00</dd>
+          <dt>Телефоны</dt><dd><a class="tel" href="tel:+77470101530"><svg class="i s ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a10.5 10.5 0 0 0 5.6 5.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>+7 747 010 15 30</a><a class="tel" href="tel:+77272799007"><svg class="i s ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a10.5 10.5 0 0 0 5.6 5.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>+7 727 279 90 07</a><a class="tel" href="tel:+77074244099"><svg class="i s ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a10.5 10.5 0 0 0 5.6 5.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>+7 707 424 40 99</a></dd>
+          <dt>WhatsApp</dt><dd><a class="js-wa" href="#" target="_blank" rel="noopener"><svg class="i ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>+7 747 010 15 30</a></dd>
+          <dt>Instagram</dt><dd><a href="https://instagram.com/nogtimania.salon" target="_blank" rel="noopener"><svg class="i s ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>@nogtimania.salon</a></dd>
+          <dt>Оплата</dt><dd>Карта, наличные, QR-код</dd>
+          <dt>Удобства</dt><dd>Wi-Fi для клиентов, пандус на входе</dd>
+        </dl>
+      </div>
+      <div class="go">
+        <button type="button" class="btn b-main js-quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Записаться в WhatsApp</button>
+        <a class="btn b-ink" href="https://2gis.kz/almaty/directions/points/%7C76.931766%2C43.264774%3B70000001040596963" target="_blank" rel="noopener"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>Построить маршрут в 2ГИС <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn b-ink" href="https://2gis.kz/almaty/firm/70000001040596963" target="_blank" rel="noopener"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Карточка и отзывы в 2ГИС <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn b-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Nogti%20Mania%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%A1%D0%B5%D0%B9%D1%84%D1%83%D0%BB%D0%BB%D0%B8%D0%BD%D0%B0%20412%2C%20%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B" target="_blank" rel="noopener"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.2H12v3h4.3a4.6 4.6 0 1 1-1.2-5.1"/><circle cx="12" cy="12" r="9"/></svg>Открыть в Google Картах <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn b-ink" href="https://yandex.kz/maps/org/118993370093/" target="_blank" rel="noopener"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13.6 17V7h-1.4a2.9 2.9 0 0 0 0 5.8h1.4M12.2 12.8 9.6 17"/></svg>Открыть в Яндекс Картах <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="demo">Демо-версия, не официальный сайт.</span> Данные взяты из открытых страниц Nogti Mania в 2ГИС и Instagram на 5 декабря 2026.</div>
+    <div><button data-open="privacy">Политика конфиденциальности</button> &nbsp; <button data-open="terms">Условия использования</button></div>
+  </div>
+</footer>
+
+<dialog id="quiz" aria-labelledby="qh"><div class="qz">
+  <div class="qtop"><h3 id="qh">Запись в WhatsApp</h3><button class="qx" data-close>Закрыть</button></div>
+  <p class="qs">Выберите в строках нужное, сообщение ниже обновится само.</p>
+  <div class="qf"><span class="qic" aria-hidden="true">1</span><b>Услуга</b><span class="qsel"><span class="dd" id="qcat" data-label="Категория"></span><span class="dd" id="qsvc" data-label="Услуга"></span><span class="dd" id="qvar" data-label="Мастер"></span></span></div>
+  <div class="qf"><span class="qic" aria-hidden="true">2</span><b>Когда удобно</b><span class="qsel"><span class="dd" id="qday" data-label="День"></span><span class="dd" id="qpart" data-label="Время дня"></span></span></div>
+  <div class="qf"><span class="qic" aria-hidden="true">3</span><b>Как к вам обращаться</b><span class="qsel"><input id="qname" maxlength="40" autocomplete="given-name" placeholder="Имя, по желанию" aria-label="Имя"></span></div>
+  <p class="qmsg" id="qmsg" aria-live="polite"></p>
+  <a class="btn b-main" style="width:100%" id="qsend" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+  <p class="qnote">Откроется WhatsApp с этим текстом, отправите его сами. Если не открылся, напишите на +7 747 010 15 30.</p>
+</div></dialog>
+<dialog id="privacy" aria-labelledby="pt"><div class="dl">
+  <button class="btn b-ink dclose" data-close>Закрыть</button>
+  <h3 id="pt">Политика конфиденциальности</h3>
+  <p>Документ составлен в соответствии с Законом Республики Казахстан «О персональных данных и их защите». Это демо-версия: перед запуском сайта владелец студии указывает свои реквизиты.</p>
+  <h4>Какие данные мы получаем</h4><p>Сайт ничего не отправляет на сервер и не хранит ваши данные. Выбор и имя из окна записи остаются в вашем браузере и только подставляются в текст сообщения WhatsApp. Имя, номер телефона и текст сообщения вы передаёте сами, когда отправляете его нам в WhatsApp или звоните.</p>
+  <h4>Зачем</h4><p>Только чтобы записать вас на услугу, подтвердить или перенести визит и ответить на вопросы.</p>
+  <h4>Передача третьим лицам</h4><p>Мы не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законом. Переписка в WhatsApp регулируется правилами WhatsApp.</p>
+  <h4>Cookies и аналитика</h4><p>Сайт не использует рекламные cookies и счётчики. Шрифты загружаются с серверов Google Fonts. Выбранный язык сохраняется в вашем браузере.</p>
+  <h4>Ваши права</h4><p>Вы можете попросить удалить переписку и данные о записи, написав нам в WhatsApp или позвонив по номеру +7 747 010 15 30.</p>
+</div></dialog>
+<dialog id="terms" aria-labelledby="tt"><div class="dl">
+  <button class="btn b-ink dclose" data-close>Закрыть</button>
+  <h3 id="tt">Условия использования</h3>
+  <p>Сайт носит информационный характер и не является публичной офертой. Цены указаны «от» и уточняются у мастера до начала процедуры.</p>
+  <p>Запись подтверждается администратором в WhatsApp или по телефону. Фотографии на сайте взяты из карточки студии в 2ГИС и показывают работы студии.</p>
+  <p>Эта страница является демо-версией и не является официальным сайтом Nogti Mania.</p>
+</div></dialog>
+<dialog id="lb" aria-label="Фото крупно"><img id="lbimg" alt=""><div class="lbbar"><button class="sbtn" id="lbp" aria-label="Предыдущее">&#8249;</button><span id="lbn"></span><button class="sbtn" id="lbn2" aria-label="Следующее">&#8250;</button><button class="sbtn" data-close aria-label="Закрыть">&#215;</button></div></dialog>
+
+<script>
+{
+const WA = "77470101530";
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+// Языки: русский как в разметке, казахский из словаря KZ
+const KZ = {"Основное меню": "Негізгі мәзір", "Логотип Nogti Mania": "Nogti Mania логотипі", "Услуги и цены": "Қызметтер мен бағалар", "Работы": "Жұмыстар", "Контакты": "Байланыс", "Записаться": "Жазылу", "Язык сайта": "Сайт тілі", "Студия красоты на проспекте Сейфуллина, 412, Алматы": "Сұлулық студиясы, Сейфуллин даңғылы, 412, Алматы", "Записаться в WhatsApp": "WhatsApp арқылы жазылу", "Позвонить": "Қоңырау шалу", "Перед отправкой выберите услугу и удобное время, это займёт полминуты. Сообщение администратору составится само.": "Жібермес бұрын қызмет пен ыңғайлы уақытты таңдаңыз, бар болғаны жарты минут. Әкімшіге хабарлама өзі құрастырылады.", "Без выходных, 10:00 до 22:00": "Демалыссыз, 10:00-ден 22:00-ге дейін", "4,8 в 2ГИС, 1052 оценки": "2ГИС-те 4,8, 1052 баға", "Перейти к услугам": "Қызметтерге өту", "Наращивание": "Тырнақ ұзарту", "Стрижки и окрашивание": "Шаш қию және бояу", "Все работы": "Барлық жұмыстар", "Весь прайс студии на одной странице. Найдите услугу поиском или откройте нужный раздел. Где цена зависит от мастера, переключите категорию.": "Студияның бүкіл прайсы бір бетте. Қызметті іздеу арқылы табыңыз немесе керек бөлімді ашыңыз. Баға шеберге байланысты болса, санатын ауыстырыңыз.", "Поиск: японский, бикини, ламинирование": "Іздеу: японский, бикини, ламинация", "Поиск по прайсу": "Прайстан іздеу", "Очистить": "Тазалау", "Разделы прайса": "Прайс бөлімдері", "Другие услуги без цены в прайсе": "Прайста бағасы жоқ басқа қызметтер", "Цены в тенге, по прайсу студии. Точную стоимость назовёт мастер: она зависит от длины, дизайна и снятия. Кнопка «Записаться» открывает окно, из которого уходит готовое сообщение в WhatsApp.": "Бағалар теңгемен, студия прайсы бойынша. Нақты бағаны шебер айтады: ол ұзындыққа, дизайнға және алып тастауға байланысты. «Жазылу» батырмасы терезе ашады, одан WhatsApp-қа дайын хабарлама кетеді.", "Маникюр": "Маникюр", "Педикюр": "Педикюр", "Снятие, ремонт, дизайн": "Алу, жөндеу, дизайн", "Ресницы": "Кірпік", "Брови": "Қас", "Шугаринг": "Шугаринг", "Шугаринг для мужчин": "Ерлерге шугаринг", "Прокол ушей": "Құлақ тесу", "Категория мастера": "Шебер санаты", "Мастер": "Шебер", "I кат.": "I санат", "II кат.": "II санат", "III кат.": "III санат", "I–II кат.": "I–II санат", "Топ": "Топ", "Топ-мастер": "Топ-шебер", "мастер I категории": "I санатты шебер", "мастер II категории": "II санатты шебер", "мастер III категории": "III санатты шебер", "мастер I–II категории": "I–II санатты шебер", "топ-мастер": "топ-шебер", "мастер": "шебер", "мастер Наргиз": "шебер Наргиз", "мастер Ирина": "шебер Ирина", "Мужской маникюр: +1 000 ₸ к сумме.": "Ерлер маникюрі: жалпы сомасына +1 000 ₸.", "Дизайн и холодный гель оплачиваются отдельно от маникюра.": "Дизайн мен суық гель маникюрден бөлек төленеді.", "Снятие нарощенных ресниц с последующим наращиванием: 500 ₸ вместо 2 000 ₸.": "Ұзартылған кірпікті алып, кейін қайта ұзартсаңыз: 2 000 ₸ орнына 500 ₸.", "Маникюр без покрытия": "Маникюр", "Маникюр с лаковым покрытием": "Қарапайым лакпен маникюр", "Японский маникюр": "Японский маникюр", "Маникюр, выравнивание и гель": "Маникюрды тегістеу және гельлак", "Маникюр, снятие, выравнивание и гель": "Гельлакты кетіру және маникюрды тегістеу", "Наращивание ногтей": "Тырнақты өсіру", "Коррекция нарощенных ногтей": "Жасанды тырнақты түзету", "Экспресс-педикюр": "Экспресс педикюр", "без пяток": "өкшесіз", "Педикюр комбинированный": "Аралас педикюр", "Педикюр с обычным лаком": "Қарапайым лакпен педикюр", "Педикюр и гель": "Гельлак бояумен педикюр", "Педикюр, гель и снятие": "Гельлак кетірумен, бояу педикюр", "Смарт-педикюр": "Смарт педикюр", "Смарт-педикюр и гель": "Гельлак бояумен смарт педикюр", "Смарт-педикюр, гель и снятие": "Гельлак кетірумен, бояу смарт педикюр", "Снятие гель-лака": "Гель лак алып тастау", "Снятие гель-лака с подпилом": "Төменгі кесу арқылы гельді алып тастау", "Подпил обычных ногтей": "Тырнақты астынан кесу", "Ремонт ногтя": "Бір тырнақты жөндеу", "Наращивание одного ногтя при маникюре": "Маникюрмен бір тырнақты ұзарту", "Холодный гель при маникюре": "Маникюрге арналған суық гель", "Поднятие клюющих ногтей": "Тырнақты көтеру", "Снятие нарощенных ногтей": "Ұзартылған тырнақтарды алып тастау", "Мужской маникюр": "Ерлер маникюрі", "к общей сумме": "жалпы сомасына", "Френч": "Френч", "дизайн": "дизайн", "Омбре": "Омбре", "Наращивание, классика": "Классикалық", "Наращивание 2D": "2D", "Наращивание 3D": "3D", "Наращивание 4D": "4D", "Наращивание 5D": "5D", "Мега-объём": "Мега", "Коричневые ресницы, изгиб L, M": "Қоңыр / иілу L, M", "Мокрый эффект, лисий эффект": "Ылғалды эффект / түлкі", "Окрашивание ресниц": "Кірпікті бояу", "Ламинирование ресниц": "Ұзақ мерзімді кірпікті қайыру", "Снятие нарощенных ресниц": "Жалғанған кірпікті шешу", "Коррекция бровей": "Қас жұлу", "Окрашивание бровей": "Қас бояу", "Тонирование бровей": "Қас тонировкалау", "Осветление бровей": "Қасты ағарту", "Архитектура бровей": "Архитектура", "построение формы, коррекция, окрашивание": "форманы құрастыру, түзету, бояу", "Ламинирование бровей": "Қас ламинациясы", "коррекция, окрашивание, ботокс": "коррекция, бояу, ботокс", "Ботокс для бровей": "Ботокс", "восстановление, лечение, питание": "қалпына келтіру, емдеу, қоректендіру", "Подмышки": "Қолтық", "Усики": "Мұрт", "Глубокое бикини": "Терең бикини", "Неглубокое бикини": "Терең емес бикини", "Бикини, зона трусиков": "Бикини труси аймағы", "Ноги до колен": "Аяқтар тізеге дейін", "Ноги полностью": "Аяқтар толығымен", "Руки до локтя": "Қолды шынтаққа дейін", "Руки полностью": "Қолдар толығымен", "Живот": "Асқазан", "Спина": "Арқа", "Ягодицы": "Бөксе", "Шея": "Мойын", "Лицо": "Бет", "Баки": "Бакенбард", "Нос": "Мұрын", "Уши": "Құлақ", "Чёлка": "Кекіл", "Женская стрижка": "Әйелдерге шаш қию", "зависит от длины": "ұзындығына байланысты", "Мужская стрижка": "Еркектерге шаш қию", "Укладка": "Шашты сәндеу", "мытьё головы, сушка феном": "басты жуу, фенмен кептіру", "Причёски": "Шаш үлгілерін жасау", "Окрашивание корней": "Шаштың түптерін бояу", "Окрашивание длины": "Шаштың ұзындығын бояу", "Тонирование": "Тонировкалау", "Сложное окрашивание": "Күрделі шаш бояу", "детям делают с любого возраста": "балаларға кез келген жастан жасайды", "Аппаратный маникюр, мужской педикюр, парафиновые ванночки, наращивание акрилом, детская стрижка, стрижка бороды, химзавивка, SPA для головы, восковая эпиляция. Стоимость уточняйте при записи.": "Аппараттық маникюр, ерлер педикюры, парафин ванналары, акрилмен ұзарту, балалар шаш қиюы, сақал қию, химиялық бұйра, басқа арналған SPA, балауызбен эпиляция. Бағасын жазылу кезінде нақтылаңыз.", "Работы мастеров": "Шеберлердің жұмыстары", "Фотографии из карточки студии в 2ГИС. Нажмите на фото, чтобы открыть крупно.": "Фотолар студияның 2ГИС-тегі карточкасынан алынған. Үлкейту үшін фотоны басыңыз.", "Фотографии работ, листайте стрелками": "Жұмыс фотолары, бағыттауыштармен парақтаңыз", "Предыдущее фото": "Алдыңғы фото", "Следующее фото": "Келесі фото", "Больше фото в": "Көбірек фото:", "галерее 2ГИС": "2ГИС галереясында", "Открыть": "Ашу", "Маникюр, работа студии": "Маникюр, студия жұмысы", "Окрашивание и стрижка": "Бояу және шаш қию", "Окрашивание волос": "Шаш бояу", "Фото крупно": "Үлкен фото", "Предыдущее": "Алдыңғы", "Следующее": "Келесі", "Закрыть": "Жабу", "Как нас найти": "Бізді қалай табуға болады", "Проспект Сейфуллина, 412": "Сейфуллин даңғылы, 412", "1 этаж. Алмалинский район, Алматы, 050004": "1-қабат. Алмалы ауданы, Алматы, 050004", "Режим работы": "Жұмыс уақыты", "Ежедневно, 10:00 до 22:00": "Күн сайын, 10:00-ден 22:00-ге дейін", "Телефоны": "Телефондар", "Оплата": "Төлем", "Карта, наличные, QR-код": "Карта, қолма-қол ақша, QR-код", "Удобства": "Ыңғайлылық", "Wi-Fi для клиентов, пандус на входе": "Клиенттерге Wi-Fi, кіреберісте пандус", "Построить маршрут в 2ГИС": "2ГИС-те бағыт құру", "Карточка и отзывы в 2ГИС": "2ГИС-тегі карточка мен пікірлер", "Открыть в Google Картах": "Google Maps-та ашу", "Открыть в Яндекс Картах": "Яндекс Картада ашу", "Демо-версия, не официальный сайт.": "Демо-нұсқа, ресми сайт емес.", "Данные взяты из открытых страниц Nogti Mania в 2ГИС и Instagram на 5 декабря 2026.": "Деректер Nogti Mania-ның 2ГИС пен Instagram-дағы ашық парақшаларынан алынған, 2026 жылғы 5 желтоқсандағы жағдай.", "Политика конфиденциальности": "Құпиялылық саясаты", "Условия использования": "Пайдалану шарттары", "Документ составлен в соответствии с Законом Республики Казахстан «О персональных данных и их защите». Это демо-версия: перед запуском сайта владелец студии указывает свои реквизиты.": "Құжат Қазақстан Республикасының «Дербес деректер және оларды қорғау туралы» Заңына сәйкес жасалған. Бұл демо-нұсқа: сайтты іске қоспас бұрын студия иесі өз деректемелерін көрсетеді.", "Какие данные мы получаем": "Қандай деректер аламыз", "Сайт ничего не отправляет на сервер и не хранит ваши данные. Выбор и имя из окна записи остаются в вашем браузере и только подставляются в текст сообщения WhatsApp. Имя, номер телефона и текст сообщения вы передаёте сами, когда отправляете его нам в WhatsApp или звоните.": "Сайт серверге ештеңе жібермейді және деректеріңізді сақтамайды. Жазылу терезесіндегі таңдау мен аты браузеріңізде қалады және тек WhatsApp хабарламасының мәтініне қойылады. Атыңызды, телефон нөміріңізді және хабарлама мәтінін бізге WhatsApp арқылы жібергенде немесе қоңырау шалғанда өзіңіз бересіз.", "Зачем": "Не үшін", "Только чтобы записать вас на услугу, подтвердить или перенести визит и ответить на вопросы.": "Тек сізді қызметке жазу, келуді растау немесе ауыстыру және сұрақтарға жауап беру үшін.", "Передача третьим лицам": "Үшінші тұлғаларға беру", "Мы не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законом. Переписка в WhatsApp регулируется правилами WhatsApp.": "Заңда көзделген жағдайлардан басқа, деректеріңізді үшінші тұлғаларға бермейміз. WhatsApp-тағы хат алмасу WhatsApp ережелерімен реттеледі.", "Cookies и аналитика": "Cookies және аналитика", "Ваши права": "Сіздің құқықтарыңыз", "Вы можете попросить удалить переписку и данные о записи, написав нам в WhatsApp или позвонив по номеру +7 747 010 15 30.": "WhatsApp-қа жазып немесе +7 747 010 15 30 нөміріне қоңырау шалып, хат алмасуды және жазылу туралы деректерді жоюды сұрай аласыз.", "Сайт носит информационный характер и не является публичной офертой. Цены указаны «от» и уточняются у мастера до начала процедуры.": "Сайт ақпараттық сипатта және жария оферта болып табылмайды. Бағалар «бастап» көрсетілген және процедура басталар алдында шеберден нақтыланады.", "Запись подтверждается администратором в WhatsApp или по телефону. Фотографии на сайте взяты из карточки студии в 2ГИС и показывают работы студии.": "Жазылуды әкімші WhatsApp арқылы немесе телефонмен растайды. Сайттағы фотолар студияның 2ГИС-тегі карточкасынан алынған және студия жұмыстарын көрсетеді.", "Эта страница является демо-версией и не является официальным сайтом Nogti Mania.": "Бұл бет демо-нұсқа және Nogti Mania-ның ресми сайты емес.", "Запись в WhatsApp": "WhatsApp арқылы жазылу", "Выберите в строках нужное, сообщение ниже обновится само.": "Жолдардан керегін таңдаңыз, төмендегі хабарлама өзі жаңарады.", "Услуга": "Қызмет", "Когда удобно": "Қашан ыңғайлы", "Как к вам обращаться": "Сізге қалай жүгінейік", "Имя, по желанию": "Атыңыз, қаласаңыз", "Имя": "Аты", "Отправить в WhatsApp": "WhatsApp-қа жіберу", "Откроется WhatsApp с этим текстом, отправите его сами. Если не открылся, напишите на +7 747 010 15 30.": "WhatsApp осы мәтінмен ашылады, оны өзіңіз жібересіз. Ашылмаса, +7 747 010 15 30 нөміріне жазыңыз.", "Нужна консультация": "Кеңес керек", "Сегодня": "Бүгін", "Завтра": "Ертең", "На этой неделе": "Осы аптада", "Пока не знаю": "Әзірге білмеймін", "любое время": "кез келген уақыт", "утром": "таңертең", "днём": "күндіз", "вечером": "кешке", "подберём вместе": "бірге таңдаймыз", "любая, подскажите": "кез келгені, кеңес беріңіз", "любой мастер": "кез келген шебер", "нужна консультация, хочу подобрать услугу": "кеңес керек, қызмет таңдауға көмектесіңіз", "мужской шугаринг, ": "ерлерге шугаринг, ", "(уточните, делает ли)": "(жасай ма, нақтылаңызшы)", "пока не знаю, подскажите свободные окна": "әзірге білмеймін, бос уақыттарды айтыңызшы", "Сайт не использует рекламные cookies и счётчики. Шрифты загружаются с серверов Google Fonts. Выбранный язык сохраняется в вашем браузере.": "Сайт жарнамалық cookies пен есептегіштерді қолданбайды. Қаріптер Google Fonts серверлерінен жүктеледі. Таңдалған тіл браузеріңізде сақталады."};
+let LANG = "ru"; try { if (localStorage.getItem("nm-lang") === "kz") LANG = "kz"; } catch(e) {}
+const tr = s => LANG === "kz" && s && KZ[s] != null ? KZ[s] : s;
+const fmtP = v => LANG === "kz" && v.startsWith("от ") ? `${v.slice(3)}\u00a0₸ бастап` : `${v}\u00a0₸`;
+const GEN = {ru: "Здравствуйте! Хочу записаться в Nogti Mania. Подскажите, пожалуйста, свободное время.", kz: "Сәлеметсіз бе! Nogti Mania-ға жазылғым келеді. Бос уақытты айтып жібересіз бе?"};
+const SKIP = "#pview,#chips,#qmsg,#status,#count,#lbn,.dd,#also,.orb small,#strip,script,style";
+const orig = new WeakMap(), origA = new WeakMap();
+const applyStatic = () => {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  for (let n; (n = w.nextNode());) { if (!orig.has(n)) orig.set(n, n.nodeValue); const o = orig.get(n), k = o.trim(); if (k) n.nodeValue = o.replace(k, tr(k)); }
+  document.querySelectorAll("[placeholder],[aria-label],[title],img[alt]").forEach(el => { if (el.closest(SKIP)) return;
+    let m = origA.get(el); if (!m) { m = {}; ["placeholder", "aria-label", "title", "alt"].forEach(a => el.hasAttribute(a) && (m[a] = el.getAttribute(a))); origA.set(el, m); }
+    for (const a in m) el.setAttribute(a, tr(m[a])); });
+  document.querySelectorAll(".js-wa").forEach(a => a.href = waLink(GEN[LANG]));
+};
+
+// Прайс студии (картинки прайса из Instagram студии, прокол ушей из 2ГИС).
+// vars: варианты цены [кнопка, как писать в сообщении]; цена в items: строка или массив по вариантам (null = у мастера нет)
+const NAIL = [["I кат.", "мастер I категории"], ["II кат.", "мастер II категории"], ["III кат.", "мастер III категории"], ["Топ", "топ-мастер"]];
+const SUG = [["Мастер", "мастер"], ["Топ-мастер", "топ-мастер"]];
+const P = [
+  {id:"mani", c:"Маникюр", vl:"Категория мастера", vars:NAIL, note:"Мужской маникюр: +1 000 ₸ к сумме.", items:[
+    ["Маникюр без покрытия", "", ["4 500","5 000","5 500","6 500"]],
+    ["Маникюр с лаковым покрытием", "", ["5 500","6 000","6 500","7 500"]],
+    ["Японский маникюр", "", ["7 500","8 000","8 500","9 000"]],
+    ["Маникюр, выравнивание и гель", "", ["7 500","8 000","8 500","9 500"]],
+    ["Маникюр, снятие, выравнивание и гель", "", ["8 000","8 500","9 000","10 000"]]]},
+  {id:"ext", c:"Наращивание", vl:"Категория мастера", vars:NAIL, items:[
+    ["Наращивание ногтей", "", ["от 10 000","от 10 500","от 11 000","от 12 000"]],
+    ["Коррекция нарощенных ногтей", "", ["от 9 000","от 9 500","от 10 000","от 11 000"]]]},
+  {id:"ped", c:"Педикюр", vl:"Категория мастера", vars:[["I–II кат.", "мастер I–II категории"], ["III кат.", "мастер III категории"], ["Топ", "топ-мастер"]], items:[
+    ["Экспресс-педикюр", "без пяток", ["6 000","6 500","7 500"]],
+    ["Педикюр комбинированный", "", ["6 500","7 000","8 000"]],
+    ["Педикюр с обычным лаком", "", ["7 500","8 000","9 000"]],
+    ["Педикюр и гель", "", ["8 000","8 500","9 500"]],
+    ["Педикюр, гель и снятие", "", ["8 500","9 000","10 000"]],
+    ["Смарт-педикюр", "", ["9 000","9 500","10 000"]],
+    ["Смарт-педикюр и гель", "", ["10 500","11 000","11 500"]],
+    ["Смарт-педикюр, гель и снятие", "", ["11 000","11 500","12 000"]]]},
+  {id:"add", c:"Снятие, ремонт, дизайн", note:"Дизайн и холодный гель оплачиваются отдельно от маникюра.", items:[
+    ["Снятие гель-лака", "", "1 500"],
+    ["Снятие гель-лака с подпилом", "", "2 000"],
+    ["Подпил обычных ногтей", "", "1 000–1 500"],
+    ["Ремонт ногтя", "", "350–500"],
+    ["Наращивание одного ногтя при маникюре", "", "500–1 000"],
+    ["Холодный гель при маникюре", "", "1 000"],
+    ["Поднятие клюющих ногтей", "", "1 000–2 000"],
+    ["Снятие нарощенных ногтей", "", "2 500–3 000"],
+    ["Мужской маникюр", "к общей сумме", "+1 000"],
+    ["Френч", "дизайн", "1 000"],
+    ["Омбре", "дизайн", "от 1 000"]]},
+  {id:"lash", c:"Ресницы", note:"Снятие нарощенных ресниц с последующим наращиванием: 500 ₸ вместо 2 000 ₸.", items:[
+    ["Наращивание, классика", "", "9 000"],
+    ["Наращивание 2D", "", "9 500"],
+    ["Наращивание 3D", "", "10 000"],
+    ["Наращивание 4D", "", "10 500"],
+    ["Наращивание 5D", "", "11 000"],
+    ["Мега-объём", "", "11 500"],
+    ["Коричневые ресницы, изгиб L, M", "", "1 500"],
+    ["Мокрый эффект, лисий эффект", "", "1 000"],
+    ["Окрашивание ресниц", "", "2 500"],
+    ["Ламинирование ресниц", "", "9 000"],
+    ["Снятие нарощенных ресниц", "", "2 000"]]},
+  {id:"brow", c:"Брови", items:[
+    ["Коррекция бровей", "", "3 000"],
+    ["Окрашивание бровей", "", "3 500"],
+    ["Тонирование бровей", "", "3 500"],
+    ["Осветление бровей", "", "3 500"],
+    ["Архитектура бровей", "построение формы, коррекция, окрашивание", "8 500"],
+    ["Ламинирование бровей", "коррекция, окрашивание, ботокс", "8 500"],
+    ["Ботокс для бровей", "восстановление, лечение, питание", "3 000"]]},
+  {id:"sug", c:"Шугаринг", vl:"Мастер", vars:SUG, items:[
+    ["Подмышки", "", ["2 500","3 000"]],
+    ["Усики", "", ["1 000","1 500"]],
+    ["Глубокое бикини", "", ["5 500–6 000","6 000–6 500"]],
+    ["Неглубокое бикини", "", ["4 500","5 000"]],
+    ["Бикини, зона трусиков", "", ["3 500","4 000"]],
+    ["Ноги до колен", "", ["5 000","5 500"]],
+    ["Ноги полностью", "", ["6 000","6 500"]],
+    ["Руки до локтя", "", ["3 500","4 000"]],
+    ["Руки полностью", "", ["4 500","5 000"]],
+    ["Живот", "", ["4 000","4 500"]],
+    ["Спина", "", ["4 500–5 000","5 000–5 500"]],
+    ["Ягодицы", "", ["3 500","4 000"]],
+    ["Шея", "", ["2 500","3 000"]],
+    ["Лицо", "", ["3 000","3 500"]],
+    ["Баки", "", ["1 000","1 500"]]]},
+  {id:"msug", c:"Шугаринг для мужчин", vl:"Мастер", vars:SUG, items:[
+    ["Подмышки", "", ["3 500","4 000"]],
+    ["Живот", "", ["5 500–6 000","6 000–6 500"]],
+    ["Спина", "", ["7 500–8 000","8 000–8 500"]],
+    ["Руки полностью", "", ["6 500–7 000","7 000–7 500"]],
+    ["Руки до локтя", "", ["5 000","5 500"]],
+    ["Ноги полностью", "", ["7 000–7 500","8 000"]],
+    ["Ноги до колен", "", ["6 000–6 500","6 500–7 000"]],
+    ["Ягодицы", "", ["4 000","5 000"]],
+    ["Лицо", "", ["3 500–4 000","4 000–4 500"]],
+    ["Нос", "", ["1 500","2 000"]],
+    ["Уши", "", ["1 500","1 500"]],
+    ["Шея", "", ["1 500","2 000"]]]},
+  {id:"hair", c:"Стрижки и окрашивание", vl:"Мастер", vars:[["Наргиз", "мастер Наргиз"], ["Ирина", "мастер Ирина"]], items:[
+    ["Чёлка", "", ["5 000","5 000"]],
+    ["Женская стрижка", "зависит от длины", ["от 7 000","от 10 000"]],
+    ["Мужская стрижка", "", ["от 5 000","8 000–10 000"]],
+    ["Укладка", ["мытьё головы, сушка феном", ""], ["6 000","от 7 000"]],
+    ["Причёски", "", [null,"от 15 000"]],
+    ["Окрашивание корней", "", ["от 15 000","от 25 000"]],
+    ["Окрашивание длины", "", ["от 20 000",null]],
+    ["Тонирование", "", [null,"от 25 000"]],
+    ["Сложное окрашивание", "", [null,"от 65 000"]]]},
+  {id:"ear", c:"Прокол ушей", items:[
+    ["Прокол ушей", "детям делают с любого возраста", "от 8 000"]]}
+];
+const ALSO = "аппаратный маникюр, мужской педикюр, парафиновые ванночки, наращивание акрилом, детская стрижка, стрижка бороды, химзавивка, SPA для головы, восковая эпиляция. Стоимость уточняйте при записи.";
+const alsoT = () => { document.getElementById("also").textContent = tr(ALSO.charAt(0).toUpperCase() + ALSO.slice(1)); };
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n.toLocaleString("ru-RU").replace(/\s/g, " ");
+const RMP = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vsel = Object.fromEntries(P.map(p => [p.id, 0]));
+const priceOf = (it, v) => Array.isArray(it[2]) ? it[2][v] : it[2];
+const descOf = (it, v) => Array.isArray(it[1]) ? it[1][v] : it[1];
+const shown = (p, it) => !p.vars || priceOf(it, vsel[p.id]) != null;
+const pview = document.getElementById("pview"), chips = document.getElementById("chips"), pq = document.getElementById("pq"), pqx = document.getElementById("pqx");
+let pcur = "mani";
+try { const s = JSON.parse(localStorage.getItem("nm-price") || "null"); if (s) { if (P.some(p => p.id === s.pcur)) pcur = s.pcur; Object.assign(vsel, s.vsel || {}); } } catch(e) {}
+const save = () => { try { localStorage.setItem("nm-price", JSON.stringify({pcur, vsel})); } catch(e) {} };
+
+const norm = t => t.toLowerCase().replace(/ё/g, "е");
+const hl = (t, q) => { if (!q) return esc(t); const i = norm(t).indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + q.length)) + "</mark>" + esc(t.slice(i + q.length)); };
+const rowHTML = (p, it, q, n) => {
+  const pi = P.indexOf(p), si = p.items.indexOf(it), v = vsel[p.id], d = descOf(it, v) || "";
+  return `<div class="row" style="--i:${n}"><div><b>${hl(tr(it[0]), q)}</b>${d ? `<small>${hl(tr(d), q)}</small>` : ""}</div><span class="pr" data-c="${pi}" data-s="${si}">${esc(fmtP(priceOf(it, v)))}</span><button type="button" class="bk" data-c="${pi}" data-s="${si}">${tr("Записаться")}</button></div>`;
+};
+const catHTML = (p, items, q) => `<div class="pcat" data-id="${p.id}"><div class="phd"><div><h3>${esc(tr(p.c))}</h3>${p.note && !q ? `<p class="pnote">${esc(tr(p.note))}</p>` : ""}</div>${p.vars ? `<div><span class="seg-l">${esc(tr(p.vl))}</span><div class="seg" role="group" aria-label="${esc(tr(p.vl))}">${p.vars.map(([l], i) => `<button type="button" data-id="${p.id}" data-v="${i}" aria-pressed="${i === vsel[p.id]}">${esc(tr(l))}</button>`).join("")}</div></div>` : ""}</div><div class="rows">${items.map((it, n) => rowHTML(p, it, q, n)).join("")}</div></div>`;
+const render = () => {
+  const q = norm(pq.value.trim());
+  pqx.hidden = !q;
+  if (chips.dataset.l !== LANG) { chips.dataset.l = LANG; chips.innerHTML = P.map(p => `<button type="button" class="chip" role="tab" data-id="${p.id}" aria-controls="pview">${esc(tr(p.c))}</button>`).join(""); }
+  chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-selected", String(!q && b.dataset.id === pcur)));
+  if (q) {
+    const groups = P.map(p => [p, p.items.filter(it => shown(p, it) && (norm([p.c, it[0], descOf(it, vsel[p.id]) || ""].flatMap(x => [x, tr(x)]).join(" ")).includes(q)))]).filter(g => g[1].length);
+    pview.innerHTML = groups.length ? groups.map(([p, its]) => catHTML(p, its, q)).join("")
+      : (LANG === "kz" ? `<p class="pempty">«${esc(pq.value.trim())}» бойынша ештеңе табылмады. Жоғарыдағы бөлімдерді қараңыз немесе <button type="button" class="js-quiz">WhatsApp арқылы әкімшіден сұраңыз</button>.</p>` : `<p class="pempty">По запросу «${esc(pq.value.trim())}» ничего нет. Посмотрите разделы выше или <button type="button" class="js-quiz">спросите администратора в WhatsApp</button>.</p>`);
+  } else {
+    const p = P.find(x => x.id === pcur);
+    pview.innerHTML = catHTML(p, p.items.filter(it => shown(p, it)));
+  }
+};
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; pcur = b.dataset.id; pq.value = ""; save(); render();
+  b.scrollIntoView({block: "nearest", inline: "nearest", behavior: RMP ? "auto" : "smooth"}); });
+chips.addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const bs = [...chips.children], i = bs.indexOf(document.activeElement); if (i < 0) return;
+  e.preventDefault(); const n = bs[(i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length]; n.focus(); n.click(); });
+pq.addEventListener("input", render);
+pq.addEventListener("keydown", e => { if (e.key === "Escape") { pq.value = ""; render(); } });
+pqx.onclick = () => { pq.value = ""; render(); pq.focus(); };
+pview.addEventListener("click", e => {
+  const s = e.target.closest(".seg button"); if (!s) return;
+  const id = s.dataset.id, p = P.find(x => x.id === id); vsel[id] = +s.dataset.v; save();
+  if (p.items.some(it => Array.isArray(it[2]) && it[2].includes(null))) { render(); return; }
+  pview.querySelectorAll(`.pcat[data-id="${id}"] .seg button`).forEach(b => b.setAttribute("aria-pressed", String(b === s)));
+  pview.querySelectorAll(`.pcat[data-id="${id}"] .pr`).forEach(el => { el.textContent = fmtP(priceOf(P[+el.dataset.c].items[+el.dataset.s], vsel[id])); el.classList.remove("upd"); void el.offsetWidth; el.classList.add("upd"); });
+});
+const minOf = p => Math.min(...p.items.flatMap(it => [].concat(it[2])).filter(Boolean).filter(x => !x.startsWith("+")).map(x => +x.split("–")[0].replace(/\D/g, "")));
+document.querySelectorAll(".orb a[data-cat]").forEach(a => {
+  const p = P.find(x => x.id === a.dataset.cat); if (!p) return;
+  a.addEventListener("click", e => { e.preventDefault(); pcur = p.id; pq.value = ""; save(); render();
+    document.getElementById("prices").scrollIntoView({behavior: RMP ? "auto" : "smooth", block: "start"}); });
+});
+const orbsT = () => document.querySelectorAll(".orb a[data-cat]").forEach(a => { const p = P.find(x => x.id === a.dataset.cat), sm = a.querySelector("small"); if (p && sm) sm.textContent = fmtP("от " + fmt(minOf(p))); });
+const hdr = document.querySelector("header");
+const setHH = () => document.documentElement.style.setProperty("--hh", hdr.offsetHeight + "px");
+setHH(); addEventListener("resize", setHH);
+render();
+
+// Окно записи: три строки с выпадающими списками, из выбора собирается сообщение
+const quiz = document.getElementById("quiz"), qname = document.getElementById("qname"), qmsgEl = document.getElementById("qmsg"), qsend = document.getElementById("qsend");
+// свой выпадающий список вместо системного
+const makeDD = (root, onChange) => {
+  let opts = [], val = "", act = -1;
+  root.innerHTML = `<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(root.dataset.label)}"><span></span></button><ul class="ddl" role="listbox"></ul>`;
+  const btn = root.firstElementChild, lab = btn.firstElementChild, ul = root.lastElementChild;
+  const draw = () => { const o = opts.find(x => String(x[0]) === String(val)) || opts[0]; lab.textContent = o ? o[1] : "";
+    ul.innerHTML = opts.map(([v, t], i) => `<li role="option" data-i="${i}" aria-selected="${String(v) === String(val)}"${i === act ? ' class="act"' : ""}>${esc(t)}</li>`).join(""); };
+  const close = () => { root.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+  const open = () => { document.querySelectorAll(".dd.open").forEach(d => d !== root && d.classList.remove("open"));
+    act = Math.max(0, opts.findIndex(x => String(x[0]) === String(val))); draw(); root.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+    ul.children[act]?.scrollIntoView({block: "nearest"}); };
+  const pick = i => { val = String(opts[i][0]); close(); draw(); onChange && onChange(); btn.focus(); };
+  btn.addEventListener("click", () => root.classList.contains("open") ? close() : open());
+  ul.addEventListener("click", e => { const li = e.target.closest("li"); if (li) pick(+li.dataset.i); });
+  btn.addEventListener("keydown", e => {
+    const isOpen = root.classList.contains("open");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!isOpen) return open();
+      act = (act + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length; draw(); ul.children[act]?.scrollIntoView({block: "nearest"}); }
+    else if ((e.key === "Enter" || e.key === " ") && isOpen) { e.preventDefault(); pick(act); }
+    else if (e.key === "Escape" && isOpen) { e.preventDefault(); e.stopPropagation(); close(); }
+  });
+  return { get value() { return val; }, set value(v) { val = String(v); draw(); },
+    setOptions(o) { opts = o; if (!opts.some(x => String(x[0]) === String(val))) val = String(opts[0]?.[0] ?? ""); draw(); }, close };
+};
+document.addEventListener("click", e => { if (!e.target.closest(".dd")) document.querySelectorAll(".dd.open").forEach(d => d.classList.remove("open")); });
+let qupd = () => {};
+const qcat = makeDD(document.getElementById("qcat"), () => { fillSvc(); qupd(); });
+const qsvc = makeDD(document.getElementById("qsvc"), () => qupd());
+const qvarEl = document.getElementById("qvar");
+const qvar = makeDD(qvarEl, () => qupd());
+const qday = makeDD(document.getElementById("qday"), () => qupd());
+const qpart = makeDD(document.getElementById("qpart"), () => qupd());
+const quizT = () => { qcat.setOptions([...P.map((p, i) => [i, tr(p.c)]), [-1, tr("Нужна консультация")]]);
+  qday.setOptions(["Сегодня", "Завтра", "На этой неделе", "Пока не знаю"].map(d => [d, tr(d)]));
+  qpart.setOptions([["", tr("любое время")], ...[["утром", "10–13"], ["днём", "13–17"], ["вечером", "17–22"]].map(([a, b]) => [a, `${tr(a)}, ${b}`])]); };
+const fillSvc = () => { const c = +qcat.value, p = P[c];
+  qsvc.setOptions(c < 0 ? [[-1, tr("подберём вместе")]] : [[-1, tr("любая, подскажите")], ...p.items.map((it, i) => [i, tr(it[0])])]);
+  qvarEl.hidden = !(c >= 0 && p.vars);
+  qvar.setOptions(c >= 0 && p.vars ? [[-1, tr("любой мастер")], ...p.vars.map(([, ph], i) => [i, tr(ph)])] : [[-1, ""]]); };
+const qmsg = () => {
+  const kz = LANG === "kz", c = +qcat.value, sv = +qsvc.value, v = +qvar.value, name = qname.value.trim();
+  let what;
+  if (c < 0) what = tr("нужна консультация, хочу подобрать услугу");
+  else { const p = P[c], it = sv >= 0 ? p.items[sv] : null, vp = p.vars && v >= 0 ? tr(p.vars[v][1]) : "";
+    if (!it) what = kz ? `${tr(p.c).toLowerCase()}, не таңдау керегін айтыңызшы${vp ? " (" + vp + ")" : ""}` : `${p.c.toLowerCase()}, подскажите, что выбрать${vp ? " (" + vp + ")" : ""}`;
+    else { const d = descOf(it, Math.max(v, 0)), pr = priceOf(it, Math.max(v, 0)), sug = p.id === "sug" || p.id === "msug";
+      what = `${p.id === "msug" ? tr("мужской шугаринг, ") : p.id === "sug" ? "шугаринг, " : ""}${sug ? tr(it[0]).toLowerCase() : tr(it[0])}${d && !p.vars ? " (" + tr(d) + ")" : ""}`;
+      if (vp) what += pr != null ? `, ${vp}, ${fmtP(pr)}` : `, ${vp} ${tr("(уточните, делает ли)")}`;
+      else if (!p.vars) what += `, ${fmtP(pr)}`; } }
+  const when = qday.value === "Пока не знаю" ? tr("пока не знаю, подскажите свободные окна") : `${tr(qday.value).toLowerCase()}${qpart.value ? ", " + tr(qpart.value) : ""}`;
+  return kz ? `Сәлеметсіз бе${name ? ", менің атым " + name : ""}! Nogti Mania-ға жазылғым келеді.\nҚызмет: ${what}.\nЫңғайлы уақыт: ${when}.\nБос уақытты айтып жібересіз бе?`
+    : `Здравствуйте${name ? ", меня зовут " + name : ""}! Хочу записаться в Nogti Mania.\nУслуга: ${what}.\nКогда удобно: ${when}.\nПодскажите, пожалуйста, свободное время.`;
+};
+qupd = () => { const m = qmsg(); qmsgEl.textContent = m; qsend.href = waLink(m); };
+qname.addEventListener("input", qupd);
+const qopen = (c = 0, sv = -1, v = -1) => { qcat.value = c; fillSvc(); qsvc.value = sv; qvar.value = v; qupd(); quiz.showModal(); };
+quiz.addEventListener("close", () => [qcat, qsvc, qvar, qday, qpart].forEach(d => d.close()));
+document.querySelectorAll(".js-quiz").forEach(a => a.addEventListener("click", e => { e.preventDefault(); qopen(); }));
+pview.addEventListener("click", e => { const q = e.target.closest(".js-quiz"); if (q) { e.preventDefault(); return qopen(); }
+  const b = e.target.closest(".bk"); if (!b) return; e.preventDefault(); const p = P[+b.dataset.c]; qopen(+b.dataset.c, +b.dataset.s, p.vars ? vsel[p.id] : -1); });
+
+// Открыто или закрыто сейчас, по времени Алматы
+const st = document.getElementById("status");
+const tick = () => {
+  let h, m;
+  try {
+    const parts = new Intl.DateTimeFormat("ru-RU", {timeZone: "Asia/Almaty", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date());
+    h = +parts.find(p => p.type === "hour").value; m = +parts.find(p => p.type === "minute").value;
+  } catch(e) { return; }
+  const t = h * 60 + m, open = t >= 600 && t < 1320;
+  st.innerHTML = open
+    ? `<span class="dot on"></span>${LANG === "kz" ? "22:00-ге дейін ашық" : "Открыто до 22:00"}`
+    : `<span class="dot"></span>${LANG === "kz" ? `Жабық, ${t < 600 ? "бүгін" : "ертең"} 10:00-де ашылады` : `Закрыто, откроется ${t < 600 ? "сегодня" : "завтра"} в 10:00`}`;
+};
+tick(); setInterval(tick, 60000);
+
+// Карусель работ: активный слайд по центру, соседние уменьшены
+const PH = ["g1","g2","g0","g9","g6","g12","g7","g13","g15","g10","g17","g3","g18"];
+const ALT = {g3:"Окрашивание и стрижка", g18:"Окрашивание волос"};
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const strip = document.getElementById("strip"), count = document.getElementById("count"), pbar = document.getElementById("pbar");
+strip.innerHTML = PH.map((k, i) => `<button class="ph" data-i="${i}" aria-label="Открыть фото ${i + 1} из ${PH.length}"><img src="img/${k}.jpg" alt="${esc(ALT[k] || "Маникюр, работа студии")}" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span class="zoom">Открыть</span></button>`).join("");
+const slides = [...strip.children];
+slides.forEach(b => { const img = b.firstElementChild, done = () => b.classList.add("ok");
+  if (img.complete && img.naturalWidth) done(); else { img.addEventListener("load", done); img.addEventListener("error", done); } });
+let cur = 0, raf = 0;
+const updCount = () => { count.innerHTML = `${cur + 1} <small>${LANG === "kz" ? "/" : "из"} ${PH.length}</small>`; };
+const slidesT = () => slides.forEach((b, i) => { b.setAttribute("aria-label", LANG === "kz" ? `${i + 1}-фотоны ашу, барлығы ${PH.length}` : `Открыть фото ${i + 1} из ${PH.length}`);
+  b.firstElementChild.alt = tr(ALT[PH[i]] || "Маникюр, работа студии"); b.querySelector(".zoom").textContent = tr("Открыть"); });
+const paint = () => {
+  raf = 0;
+  const desk = innerWidth > 900, pl = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+  const c = desk ? strip.scrollLeft + pl : strip.scrollLeft + strip.clientWidth / 2;
+  let best = 0, bd = 1e9;
+  slides.forEach((el, i) => {
+    const mid = desk ? el.offsetLeft : el.offsetLeft + el.offsetWidth / 2, d = Math.abs(mid - c) / (el.offsetWidth + 18);
+    if (d < bd) { bd = d; best = i; }
+    const t = Math.min(d, 1.5);
+    el.style.setProperty("--k", RM ? 1 : (1 - t * (desk ? .06 : .12)).toFixed(3));
+    el.style.setProperty("--o", (1 - Math.min(d, 2) * .32).toFixed(3));
+  });
+  if (best !== cur || !count.textContent) {
+    slides[cur]?.classList.remove("cur"); cur = best; slides[cur].classList.add("cur");
+    updCount();
+    pbar.style.setProperty("--p", ((cur + 1) / PH.length).toFixed(3));
+  }
+};
+strip.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true});
+addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(paint); });
+const go = i => { i = (i + PH.length) % PH.length; const el = slides[i];
+  const desk = innerWidth > 900, pl = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+  strip.scrollTo({left: desk ? el.offsetLeft - pl : el.offsetLeft + el.offsetWidth / 2 - strip.clientWidth / 2, behavior: RM ? "auto" : "smooth"}); };
+document.getElementById("prev").onclick = () => { go(cur - 1); };
+document.getElementById("next").onclick = () => { go(cur + 1); };
+strip.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } });
+
+paint();
+
+const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg"), lbn = document.getElementById("lbn");
+let li = 0;
+const show = i => { li = (i + PH.length) % PH.length; lbimg.style.animation = "none"; void lbimg.offsetWidth; lbimg.style.animation = "";
+  lbimg.src = `img/${PH[li]}.jpg`; lbimg.alt = tr(ALT[PH[li]] || "Маникюр, работа студии"); lbn.textContent = `${li + 1} ${LANG === "kz" ? "/" : "из"} ${PH.length}`; };
+strip.addEventListener("click", e => { const b = e.target.closest(".ph"); if (!b) return; const i = +b.dataset.i;
+  if (i !== cur) { go(i); return; } show(i); lb.showModal(); });
+lb.addEventListener("close", () => go(li));
+document.getElementById("lbp").onclick = () => show(li - 1);
+document.getElementById("lbn2").onclick = () => show(li + 1);
+lb.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(li + 1); if (e.key === "ArrowLeft") show(li - 1); });
+
+// Диалоги
+document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll("dialog").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+});
+
+// Переключатель языка
+const setLang = l => {
+  LANG = l; try { localStorage.setItem("nm-lang", l); } catch(e) {}
+  document.documentElement.lang = l === "kz" ? "kk" : "ru";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+  applyStatic(); alsoT(); orbsT(); render(); tick(); updCount(); slidesT();
+  const c = qcat.value, sv = qsvc.value, v = qvar.value; quizT(); qcat.value = c; fillSvc(); qsvc.value = sv; qvar.value = v; qupd();
+};
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+setLang(LANG);
+}
+</script>
+</body>
+</html>
